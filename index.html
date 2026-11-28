@@ -14,6 +14,321 @@
     .install-card summary { list-style: none; cursor: pointer; }
     .install-card summary::-webkit-details-marker { display: none; }
     .install-card[open] .install-chevron { transform: rotate(180deg); }
+    .black-friday { background: #050505; border-color: #ef4444; box-shadow: 0 0 55px rgba(239,68,68,.18); }
+    .bf-stripe { background: repeating-linear-gradient(-45deg,#facc15 0,#facc15 12px,#111 12px,#111 24px); }
+    .bf-red { background: linear-gradient(135deg,#7f1d1d,#dc2626 50%,#991b1b); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyan-500 selection:text-black">
+  <header class="border-b border-gray-800/80 bg-gray-900/50 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-4 min-w-0">
+        <img src="mztlogo.png" alt="MazTV logo" class="h-14 sm:h-20 w-auto max-w-[55vw] object-contain object-left" />
+        <span class="hidden sm:block text-xs md:text-sm text-cyan-300 font-bold tracking-wide border-l border-gray-700 pl-4">powered by Mazatlan Media Services</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="language-toggle" onclick="toggleLanguage()" aria-label="Switch language" class="flex items-center gap-2 text-xs sm:text-sm font-bold bg-gray-800/90 hover:bg-gray-700 border border-gray-700 px-3 py-2 rounded-full transition">
+          <span id="flag-current">🇺🇸</span><span id="language-label">EN / USD</span><span class="text-gray-500">↔</span>
+        </button>
+        <a href="https://wa.me/526692448788" target="_blank" rel="noopener noreferrer" class="hidden sm:flex text-xs sm:text-sm font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3.5 py-1.5 rounded-full transition items-center space-x-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span id="whatsapp-label">WhatsApp Direct</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 sm:py-12 flex-grow w-full">
+
+    <section class="black-friday relative overflow-hidden rounded-3xl border-2 p-5 sm:p-8 mb-10">
+      <div class="bf-stripe absolute top-0 left-0 right-0 h-3"></div>
+      <div class="absolute -top-24 -right-24 w-72 h-72 bg-red-600/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-yellow-400/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative text-center">
+        <div class="inline-flex items-center gap-3 rounded-lg bg-red-600 text-white px-5 py-2 mb-4 text-base sm:text-lg font-black uppercase tracking-[0.16em] shadow-lg transform -rotate-1">
+          <span>★</span><span id="promo-kicker">BLACK FRIDAY</span><span>★</span>
+        </div>
+        <div class="text-yellow-400 font-black text-5xl sm:text-7xl md:text-8xl leading-none tracking-tighter uppercase drop-shadow-lg" id="promo-title">DOUBLE DOUBLE</div>
+        <div class="text-white font-black text-xl sm:text-3xl md:text-4xl uppercase mt-3 leading-tight" id="promo-subtitle">BUY ANY PLAN — GET THE SAME PLAN FREE</div>
+        <p class="text-gray-200 text-sm sm:text-lg max-w-2xl mx-auto mt-4 mb-6 font-semibold" id="promo-copy">Whatever plan you buy, you get that exact same plan FREE. Buy 1 month → get 2. Buy 6 months → get 12. Buy 12 months → get 24.</p>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto mb-6">
+          <div class="bf-red rounded-xl p-3 sm:p-4 border border-red-400/40 shadow-lg"><div class="text-white text-2xl sm:text-3xl font-black">1 → 2</div><div class="text-yellow-300 text-[11px] sm:text-xs font-black uppercase">MONTHS</div></div>
+          <div class="bf-red rounded-xl p-3 sm:p-4 border border-red-400/40 shadow-lg"><div class="text-white text-2xl sm:text-3xl font-black">3 → 6</div><div class="text-yellow-300 text-[11px] sm:text-xs font-black uppercase">MONTHS</div></div>
+          <div class="bf-red rounded-xl p-3 sm:p-4 border border-red-400/40 shadow-lg"><div class="text-white text-2xl sm:text-3xl font-black">6 → 12</div><div class="text-yellow-300 text-[11px] sm:text-xs font-black uppercase">MONTHS</div></div>
+          <div class="bf-red rounded-xl p-3 sm:p-4 border border-red-400/40 shadow-lg"><div class="text-white text-2xl sm:text-3xl font-black">12 → 24</div><div class="text-yellow-300 text-[11px] sm:text-xs font-black uppercase">MONTHS</div></div>
+        </div>
+
+        <div class="inline-flex items-center justify-center rounded-xl bg-yellow-400 text-black px-6 py-3 font-black text-sm sm:text-base shadow-lg mb-4" id="promo-dates">BLACK FRIDAY SPECIAL • NOV 27–30</div>
+        <div><button onclick="requestTrial()" class="inline-flex items-center justify-center rounded-xl bg-white hover:bg-gray-100 text-black px-8 py-4 font-black text-base sm:text-lg transition transform hover:-translate-y-0.5 shadow-xl" id="promo-button">CLAIM MY DOUBLE DEAL →</button></div>
+        <div class="mt-4 text-xs sm:text-sm text-gray-400 font-bold uppercase tracking-widest" id="promo-urgency">THE MORE YOU BUY, THE MORE YOU GET FREE.</div>
+      </div>
+    </section>
+
+    <section class="relative w-full overflow-hidden rounded-3xl border border-gray-800 mb-10 sm:mb-14 bg-gray-900">
+      <img src="maztvhero2.webp" alt="MazTV home entertainment hero" class="block w-full h-56 sm:h-80 md:h-[26rem] object-cover object-center" fetchpriority="high" />
+      <div class="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-gray-950/20 to-transparent pointer-events-none"></div>
+    </section>
+
+    <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 border border-cyan-500/20 rounded-full px-4 py-1.5 mb-6 text-xs sm:text-sm font-medium text-cyan-300">
+        <span id="server-badge">⚡ UPGRADED HIGH-SPEED SERVERS</span><span class="text-gray-600">•</span><span id="global-badge">Works Globally Anywhere</span>
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white mb-4 leading-none" id="hero-title">Entertainment <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Your Way</span></h1>
+      <p class="text-gray-300 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto" id="hero-copy">Live sports, movies, series, and entertainment on all your existing Smart TVs and mobile devices.</p>
+    </div>
+
+    <section class="bg-gray-900/80 border border-gray-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden backdrop-blur-xl mb-16">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="text-center mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2" id="builder-title">Design Your Own Plan</h2>
+        <p class="text-gray-400 text-sm" id="builder-copy">Select your server performance tier, simultaneous screens, and term length.</p>
+      </div>
+
+      <div class="mb-10">
+        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-4 text-center sm:text-left" id="step1-label">Step 1: Choose Your Server Tier</label>
+        <div class="mb-8 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 border border-cyan-400/25 rounded-2xl p-5 sm:p-6 text-center">
+          <div class="text-xs sm:text-sm font-black uppercase tracking-[0.18em] text-cyan-300 mb-3" id="all-plans-label">ALL PLANS INCLUDE</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 text-sm sm:text-base font-semibold text-white">
+            <div><span class="text-cyan-400 mr-1">✓</span><span id="all-plans-sports">All sports</span></div>
+            <div><span class="text-cyan-400 mr-1">✓</span><span id="all-plans-movies">All movies, including movies still in theaters</span></div>
+            <div><span class="text-cyan-400 mr-1">✓</span><span id="all-plans-shows">All your favorite shows from HBO, Apple TV+, Netflix, Hulu &amp; more</span></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div id="tier-bronze" onclick="selectTier('bronze')" class="cursor-pointer bg-gray-800/40 border-2 border-gray-700/60 hover:border-amber-600/50 rounded-2xl p-6 transition-all duration-200 relative group">
+            <div class="flex justify-between items-start mb-4"><div><span class="text-xs font-bold text-amber-500 uppercase tracking-widest" id="bronze-level">Good</span><h3 id="bronze-name" class="text-xl font-bold text-white">Bronze</h3></div><span id="bronze-screen-label" class="text-xs bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2.5 py-1 rounded-md font-semibold">1 Screen</span></div>
+            <ul class="text-sm text-gray-300 space-y-2 mb-4"><li class="flex items-center"><span class="text-emerald-400 mr-2">✓</span><span id="bronze-feature1">Standard HD Streams</span></li><li class="flex items-center"><span class="text-emerald-400 mr-2">✓</span><span id="bronze-feature2">Core US &amp; Canadian Channels</span></li><li class="flex items-center"><span class="text-emerald-400 mr-2">✓</span><span id="bronze-feature3">All Movies &amp; Series</span></li></ul>
+            <p class="text-[11px] text-gray-500 italic" id="bronze-note">Best for solo viewers &amp; mobile access.</p>
+          </div>
+
+          <div id="tier-silver" onclick="selectTier('silver')" class="cursor-pointer bg-gray-800/40 border-2 border-cyan-500/80 rounded-2xl p-6 transition-all duration-200 relative glow-cyan">
+            <div class="absolute -top-3 right-4 bg-cyan-500 text-black font-extrabold text-[10px] uppercase px-3 py-0.5 rounded-full shadow-md" id="popular-badge">Most Popular</div>
+            <div class="flex justify-between items-start mb-4"><div><span class="text-xs font-bold text-cyan-400 uppercase tracking-widest" id="silver-level">Better</span><h3 id="silver-name" class="text-xl font-bold text-white">Silver</h3></div><span id="silver-screen-label" class="text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 px-2.5 py-1 rounded-md font-semibold">1 Screen Included</span></div>
+            <ul class="text-sm text-gray-300 space-y-2 mb-4"><li class="flex items-center"><span class="text-cyan-400 mr-2">✓</span><span id="silver-feature1"><strong>Upgraded High-Speed Servers</strong></span></li><li class="flex items-center"><span class="text-cyan-400 mr-2">✓</span><span id="silver-feature2">Expanded Global &amp; Sports Channels</span></li><li class="flex items-center"><span class="text-cyan-400 mr-2">✓</span><span id="silver-feature3">All Movies &amp; Series</span></li></ul>
+            <p class="text-[11px] text-gray-400 italic" id="silver-note">Best for living rooms &amp; sports priority.</p>
+          </div>
+
+          <div id="tier-gold" onclick="selectTier('gold')" class="cursor-pointer bg-gray-800/40 border-2 border-gray-700/60 hover:border-yellow-500/50 rounded-2xl p-6 transition-all duration-200 relative group">
+            <div class="flex justify-between items-start mb-4"><div><span class="text-xs font-bold text-yellow-500 uppercase tracking-widest" id="gold-level">Best</span><h3 id="gold-name" class="text-xl font-bold text-white">Gold</h3></div><span id="gold-screen-label" class="text-xs bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 px-2.5 py-1 rounded-md font-semibold">1 Screen Included</span></div>
+            <ul class="text-xs text-gray-400 space-y-2 mb-4"><li class="flex items-center"><span class="text-yellow-400 mr-2">✓</span><span id="gold-feature1"><strong>VIP Direct Route Servers</strong></span></li><li class="flex items-center"><span class="text-yellow-400 mr-2">✓</span><span id="gold-feature2">Complete Worldwide Vault</span></li><li class="flex items-center"><span class="text-yellow-400 mr-2">✓</span><span id="gold-feature3">All Movies &amp; Catch-Up TV</span></li></ul>
+            <p class="text-[11px] text-gray-500 italic" id="gold-note">Best for multi-room &amp; global power users.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+        <div>
+          <label for="screens-select" class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2" id="step2-label">Step 2: Simultaneous Viewing Screens</label>
+          <select id="screens-select" onchange="updateCalculator()" class="w-full bg-gray-800 border border-gray-700 text-white rounded-xl px-4 py-3.5 focus:outline-none focus:border-cyan-500 text-sm font-semibold transition"></select>
+          <p class="text-[11px] text-gray-500 mt-2" id="screens-help">*Install app on unlimited devices. This controls how many screens watch at the exact same time.</p>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2" id="step3-label">Step 3: Select Plan Duration</label>
+          <div class="grid grid-cols-4 gap-2 bg-gray-800 p-1.5 rounded-xl border border-gray-700">
+            <button id="term-1" onclick="selectTerm(1)" class="py-2 rounded-lg text-xs font-bold text-white bg-cyan-500 transition">1 Mo</button>
+            <button id="term-3" onclick="selectTerm(3)" class="py-2 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition">3 Mo</button>
+            <button id="term-6" onclick="selectTerm(6)" class="py-2 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition">6 Mo</button>
+            <button id="term-12" onclick="selectTerm(12)" class="py-2 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition">12 Mo</button>
+          </div>
+          <div id="savings-badge" class="mt-2 text-right text-xs font-bold text-emerald-400 hidden"></div>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div>
+          <span class="text-xs text-gray-500 uppercase tracking-wider font-bold block mb-1" id="summary-label">Configured Summary</span>
+          <div class="text-lg font-bold text-white flex flex-wrap items-center gap-2"><span id="summary-tier-name" class="text-cyan-400">Silver Tier</span><span>•</span><span id="summary-screens">1 Screen</span><span>•</span><span id="summary-term">1 Month</span></div>
+          <span class="text-xs text-gray-400" id="summary-monthly-rate">$22.00 / month equivalent</span>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+          <div class="text-right"><span class="block text-xs text-gray-500 font-bold uppercase" id="total-order-label">Total Order</span><span id="summary-total-price" class="text-3xl font-black text-white">$22.00</span><span class="text-[10px] text-gray-400 block" id="currency-label">USD</span></div>
+          <button onclick="requestTrial()" class="w-full sm:w-auto bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 text-center text-sm" id="trial-button">CLAIM MY DOUBLE DEAL →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="installation" class="bg-gray-900/80 border border-gray-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden backdrop-blur-xl mb-16">
+      <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-4 py-1.5 mb-5 text-xs sm:text-sm font-bold text-emerald-300" id="install-badge">FOR CURRENT CUSTOMERS</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3" id="install-title">Device Setup Center</h2>
+        <p class="text-gray-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-7" id="install-copy">Choose your device to see the recommended player and step-by-step installation instructions.</p>
+        <a href="/install/" class="inline-flex items-center justify-center rounded-xl bg-cyan-500 hover:bg-cyan-400 px-7 py-4 text-sm sm:text-base font-extrabold text-gray-950 transition" id="install-help-button">Open Device Setup Guide</a>
+        <p class="mt-4 text-xs text-gray-500" id="install-help-copy">English and Spanish instructions for TVs, streaming devices, phones and tablets.</p>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center sm:text-left">
+      <div class="bg-gray-900/40 border border-gray-800/80 p-6 rounded-2xl"><div class="text-cyan-400 text-2xl mb-3">📱</div><h4 class="text-white font-bold mb-1" id="feature-title1">No Hardware Required</h4><p class="text-xs text-gray-400 leading-relaxed" id="feature-copy1">Runs natively on Smart TVs (Samsung, LG, Android TV), Fire Sticks, tablets, and phones.</p></div>
+      <div class="bg-gray-900/40 border border-gray-800/80 p-6 rounded-2xl"><div class="text-cyan-400 text-2xl mb-3">🌎</div><h4 class="text-white font-bold mb-1" id="feature-title2">Works Globally</h4><p class="text-xs text-gray-400 leading-relaxed" id="feature-copy2">Take your subscription with you anywhere in the world when traveling or returning home.</p></div>
+      <div class="bg-gray-900/40 border border-gray-800/80 p-6 rounded-2xl"><div class="text-cyan-400 text-2xl mb-3">⚡</div><h4 class="text-white font-bold mb-1" id="feature-title3">Anti-Buffering Tech</h4><p class="text-xs text-gray-400 leading-relaxed" id="feature-copy3">Dedicated high-speed server infrastructure tuned specifically for live sports events.</p></div>
+    </div>
+  </main>
+
+  <footer class="border-t border-gray-800/80 bg-gray-900/30 py-8 text-center text-xs text-gray-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div><p class="font-bold text-gray-400">MazTV — Powered by Mazatlan Media Services</p><p class="text-[11px] text-gray-600 mt-0.5">Tellería, Mazatlán, Sinaloa, Mexico</p></div>
+      <p>&copy; 2026 MazTV. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    let currentTier = 'silver';
+    let currentScreens = 1;
+    let currentTerm = 1;
+    let language = 'en';
+
+    const prices = {
+      en: {
+        currency: 'USD',
+        symbol: '$',
+        base: {
+          bronze: { 1: 15, 3: 40, 6: 70, 12: 120 },
+          silver: { 1: 22, 3: 60, 6: 100, 12: 160 },
+          gold:   { 1: 28, 3: 75, 6: 130, 12: 200 }
+        },
+        addOn: { 1: 5, 3: 12, 6: 20, 12: 35 }
+      },
+      es: {
+        currency: 'MXN',
+        symbol: '$',
+        base: {
+          bronze: { 1: 270, 3: 720, 6: 1260, 12: 2160 },
+          silver: { 1: 396, 3: 1080, 6: 1800, 12: 2880 },
+          gold:   { 1: 504, 3: 1350, 6: 2340, 12: 3600 }
+        },
+        addOn: { 1: 90, 3: 216, 6: 360, 12: 630 }
+      }
+    };
+
+    const text = {
+      en: {
+        pageTitle: 'MazTV — Entertainment Your Way',
+        promoKicker: 'BLACK FRIDAY',
+        promoTitle: 'DOUBLE DOUBLE',
+        promoSubtitle: 'BUY ANY PLAN — GET THE SAME PLAN FREE',
+        promoCopy: 'Whatever plan you buy, you get that exact same plan FREE. Buy 1 month → get 2. Buy 6 months → get 12. Buy 12 months → get 24.',
+        promoDates: 'BLACK FRIDAY SPECIAL • NOV 27–30',
+        promoButton: 'CLAIM MY DOUBLE DEAL →',
+        promoUrgency: 'THE MORE YOU BUY, THE MORE YOU GET FREE.',
+        whatsapp: 'WhatsApp Direct',
+        serverBadge: '⚡ UPGRADED HIGH-SPEED SERVERS',
+        globalBadge: 'Works Globally Anywhere',
+        heroTitle: 'Entertainment <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Your Way</span>',
+        heroCopy: 'Live sports, movies, series, and entertainment on all your existing Smart TVs and mobile devices.',
+        allPlansLabel: 'ALL PLANS INCLUDE',
+        allPlansSports: 'All sports',
+        allPlansMovies: 'All movies, including movies still in theaters',
+        allPlansShows: 'All your favorite shows from HBO, Apple TV+, Netflix, Hulu & more',
+        builderTitle: 'Design Your Own Plan',
+        builderCopy: 'Select your server performance tier, simultaneous screens, and term length.',
+        step1: 'Step 1: Choose Your Server Tier',
+        step2: 'Step 2: Simultaneous Viewing Screens',
+        step3: 'Step 3: Select Plan Duration',
+        screensHelp: '*Install app on unlimited devices. This controls how many screens watch at the exact same time.',
+        bronzeName: 'Bronze', silverName: 'Silver', goldName: 'Gold',
+        bronzeLevel: 'Good', silverLevel: 'Better', goldLevel: 'Best', popular: 'Most Popular',
+        bronzeFeature1: 'Standard HD Streams', bronzeFeature2: 'Core US & Canadian Channels', bronzeFeature3: 'All Movies & Series',
+        bronzeNote: 'Best for solo viewers & mobile access.',
+        silverFeature1: '<strong>Upgraded High-Speed Servers</strong>', silverFeature2: 'Expanded Global & Sports Channels', silverFeature3: 'All Movies & Series',
+        silverNote: 'Best for living rooms & sports priority.',
+        goldFeature1: '<strong>VIP Direct Route Servers</strong>', goldFeature2: 'Complete Worldwide Vault', goldFeature3: 'All Movies & Catch-Up TV',
+        goldNote: 'Best for multi-room & global power users.',
+        summary: 'Configured Summary', total: 'Total Order', trial: 'CLAIM MY DOUBLE DEAL →',
+        screen: 'Screen', screens: 'Screens', screenIncluded: 'Included', month: 'Month', months: 'Months', monthly: 'month equivalent',
+        save3: 'SAVE WITH 3 MONTHS', save6: 'SAVE WITH 6 MONTHS', save12: 'BEST VALUE WITH 12 MONTHS',
+        featureTitle1: 'No Hardware Required', featureCopy1: 'Runs natively on Smart TVs (Samsung, LG, Android TV), Fire Sticks, tablets, and phones.',
+        featureTitle2: 'Works Globally', featureCopy2: 'Take your subscription with you anywhere in the world when traveling or returning home.',
+        featureTitle3: 'Anti-Buffering Tech', featureCopy3: 'Dedicated high-speed server infrastructure tuned specifically for live sports events.'
+      },
+      es: {
+        pageTitle: 'MazTV — Entretenimiento A Tu Manera',
+        promoKicker: 'BLACK FRIDAY',
+        promoTitle: '¡DOBLE, DOBLE!',
+        promoSubtitle: 'COMPRA CUALQUIER PLAN — RECIBE EL MISMO PLAN GRATIS',
+        promoCopy: 'El plan que compres te lo damos igual GRATIS. Compra 1 mes → recibe 2. Compra 6 meses → recibe 12. Compra 12 meses → recibe 24.',
+        promoDates: 'OFERTA BLACK FRIDAY • 27–30 DE NOVIEMBRE',
+        promoButton: 'APROVECHAR MI OFERTA DOBLE →',
+        promoUrgency: 'ENTRE MÁS COMPRAS, MÁS RECIBES GRATIS.',
+        whatsapp: 'WhatsApp Directo',
+        serverBadge: '⚡ SERVIDORES DE ALTA VELOCIDAD MEJORADOS',
+        globalBadge: 'Funciona En Todo El Mundo',
+        heroTitle: 'Entretenimiento <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">A Tu Manera</span>',
+        heroCopy: 'Deportes en vivo, películas, series y entretenimiento en tus Smart TVs y dispositivos móviles.',
+        allPlansLabel: 'TODOS LOS PLANES INCLUYEN',
+        allPlansSports: 'Todos los deportes',
+        allPlansMovies: 'Todas las películas, incluso películas que todavía están en cines',
+        allPlansShows: 'Tus series favoritas de HBO, Apple TV+, Netflix, Hulu y más',
+        builderTitle: 'Diseña Tu Propio Plan',
+        builderCopy: 'Selecciona tu nivel de servidor, pantallas simultáneas y duración.',
+        step1: 'Paso 1: Elige Tu Nivel de Servidor',
+        step2: 'Paso 2: Pantallas Simultáneas',
+        step3: 'Paso 3: Elige La Duración',
+        screensHelp: '*Instala la app en dispositivos ilimitados. Esto controla cuántas pantallas pueden ver al mismo tiempo.',
+        bronzeName: 'Bronce', silverName: 'Plata', goldName: 'Oro',
+        bronzeLevel: 'Bueno', silverLevel: 'Mejor', goldLevel: 'Máximo', popular: 'Más Popular',
+        bronzeFeature1: 'Streams HD Estándar', bronzeFeature2: 'Canales Principales de EE. UU. y Canadá', bronzeFeature3: 'Todas Las Películas y Series',
+        bronzeNote: 'Ideal para una persona y acceso móvil.',
+        silverFeature1: '<strong>Servidores Mejorados de Alta Velocidad</strong>', silverFeature2: 'Más Canales Globales y Deportes', silverFeature3: 'Todas Las Películas y Series',
+        silverNote: 'Ideal para sala y prioridad en deportes.',
+        goldFeature1: '<strong>Servidores VIP de Ruta Directa</strong>', goldFeature2: 'Catálogo Mundial Completo', goldFeature3: 'Todas Las Películas y TV de Catch-Up',
+        goldNote: 'Ideal para varias habitaciones y usuarios intensivos.',
+        summary: 'Resumen Configurado', total: 'Total del Pedido', trial: 'APROVECHAR MI OFERTA DOBLE →',
+        screen: 'Pantalla', screens: 'Pantallas', screenIncluded: 'Incluida', month: 'Mes', months: 'Meses', monthly: 'equivalente mensual',
+        save3: 'AHORRA CON 3 MESES', save6: 'AHORRA CON 6 MESES', save12: 'MEJOR VALOR CON 12 MESES',
+        featureTitle1: 'Sin Hardware Necesario', featureCopy1: 'Funciona directamente en Smart TVs, Fire Sticks, tablets y teléfonos.',
+        featureTitle2: 'Funciona En Todo El Mundo', featureCopy2: 'Lleva tu suscripción contigo a cualquier parte del mundo.',
+        featureTitle3: 'Tecnología Anti-Buffering', featureCopy3: 'Infraestructura de servidores de alta velocidad optimizada para deportes en vivo.'
+      }
+    };
+
+    const installGuides = {
+      en: {
+        badge:'FOR CURRENT CUSTOMERS', title:'How to Install MazTV', copy:'Already have your MazTV username and password? Follow the steps below to install the app and start watching.',
+        select:'Select your device', help:'Choose your device above for the correct installation steps.', helpButton:'Open Device Setup Guide', helpCopy:'English and Spanish instructions for TVs, streaming devices, phones and tablets.',
+        disclaimer:'MazTV provides service credentials and support. Third-party players may have separate activation fees. Keep your username, password and M3U link private.',
+        guides: {
+          fire:['Amazon Firestick / Fire TV','MazTV App','Install the MazTV app on compatible Fire TV devices using the current downloader code shown in your welcome instructions.','1. Open the Downloader app on your Fire TV.<br>2. Enter the MazTV Downloader Code <strong>5130929</strong>.<br>3. Follow the prompts to download and install the MazTV app.<br>4. If Fire TV asks for permission to install from Downloader, allow it.<br>5. Open the installed app and sign in with the credentials in your MazTV welcome message.','These instructions are for compatible Fire OS devices. New Fire TV models using Vega OS do not support this Android-app installation method.'],
+          android:['Android TV / Google TV Box','MazTV App — Recommended','Use the MazTV app on compatible Android TV and Google TV devices.','1. Connect your device to the internet.<br>2. Open Google Play Store and install Downloader if available.<br>3. Open Downloader and enter code <strong>5130929</strong>.<br>4. Follow the prompts to download and install MazTV. If Android asks, allow installation from this source.<br>5. Open the installed app and sign in with the credentials in your welcome message.','Google TV and Android TV are compatible platforms; menus and permissions vary by model.'],
+          apple:['Apple TV','Smarters Player Lite','Install Smarters Player Lite from the Apple App Store and add your MazTV M3U playlist.','1. Open the App Store.<br>2. Search for Smarters Player Lite and install it.<br>3. Add a playlist using the M3U URL option.<br>4. Paste the complete M3U link from your MazTV welcome message.<br>5. Save the playlist and wait for the channels to load.','Smarters Player Lite is a third-party player, not MazTV.'],
+          ios:['iPhone / iPad','Smarters Player Lite','Install Smarters Player Lite from the Apple App Store and add your MazTV M3U playlist.','1. Open the App Store and search for Smarters Player Lite.<br>2. Install the app.<br>3. Add a playlist using the M3U URL option.<br>4. Paste the complete M3U link from your MazTV welcome message.<br>5. Save the playlist.','Keep your M3U link private.'],
+          roku:['Roku / Roku TV','MazTV is not directly compatible with Roku','Roku uses a different operating system and cannot install the Android MazTV app.','1. Do not enter the Android installation code on Roku.<br>2. Use a compatible Android/Google TV or Fire TV device connected by HDMI if you want MazTV on that television.','Roku and Android/Fire TV are different platforms.'],
+          samsung:['Samsung Smart TV','IBO Player (third-party app)','On compatible Samsung Smart TVs, search for IBO Player in the Samsung app store and add your MazTV M3U playlist.','1. Open Apps on your Samsung TV.<br>2. Search for IBO Player and install it if available.<br>3. Open IBO Player and follow its activation instructions.<br>4. Add your M3U URL from the MazTV welcome message.<br>5. Save and reload the playlist.','IBO Player is independent of MazTV and may have a separate activation fee.'],
+          lg:['LG Smart TV','IBO Player (third-party app)','On compatible LG Smart TVs, search for IBO Player in the LG app store and add your MazTV M3U playlist.','1. Open Apps or LG Content Store.<br>2. Search for IBO Player and install it if available.<br>3. Open IBO Player and follow its activation instructions.<br>4. Add your M3U URL from the MazTV welcome message.<br>5. Save and reload the playlist.','IBO Player is independent of MazTV and may have a separate activation fee.'],
+          hisense:['Hisense Smart TV','Choose based on your TV operating system','Hisense models use different operating systems. Android TV / Google TV models can use the MazTV app; VIDAA models require a compatible third-party player or external device.','1. Check your TV system in Settings → About.<br>2. If it uses Google TV or Android TV, follow the Android TV instructions and use code <strong>5130929</strong>.<br>3. If it uses VIDAA, search its app store for a compatible M3U player if available.<br>4. If needed, connect a Fire TV Stick or Google TV device by HDMI.','Do not install the Android app directly on a VIDAA TV.'],
+          sony:['Sony Smart TV','MazTV App — Recommended','Use the MazTV app on compatible Sony Android TV and Google TV models.','1. Confirm your Sony uses Android TV or Google TV.<br>2. Open Google Play Store and install Downloader if available.<br>3. Open Downloader and enter <strong>5130929</strong>.<br>4. Follow the prompts to install MazTV.<br>5. Sign in with the credentials in your welcome message.','These instructions are for compatible Sony Android TV and Google TV models.']
+        }
+      },
+      es: {
+        badge:'PARA CLIENTES ACTUALES', title:'Cómo Instalar MazTV', copy:'¿Ya tienes tu usuario y contraseña de MazTV? Sigue los pasos para instalar la app y comenzar a ver.',
+        select:'Selecciona tu dispositivo', help:'Elige tu dispositivo arriba para ver los pasos correctos.', helpButton:'Abrir Guía de Instalación', helpCopy:'Instrucciones en español e inglés para TVs, dispositivos, teléfonos y tablets.',
+        disclaimer:'MazTV proporciona las credenciales y soporte. Los reproductores de terceros pueden cobrar activación por separado. Mantén privados tu usuario, contraseña y enlace M3U.',
+        guides: {
+          fire:['Amazon Firestick / Fire TV','App de MazTV','Instala la app de MazTV en dispositivos Fire TV compatibles usando el código actual de Downloader de tus instrucciones de bienvenida.','1. Abre Downloader en tu Fire TV.<br>2. Ingresa el código de MazTV <strong>5130929</strong>.<br>3. Sigue las instrucciones para descargar e instalar la app.<br>4. Si Fire TV solicita permiso para instalar desde Downloader, permítelo.<br>5. Abre la app e inicia sesión con los datos de tu mensaje de bienvenida.','Estas instrucciones son para dispositivos Fire OS compatibles. Los modelos nuevos con Vega OS no admiten este método.'],
+          android:['Caja Android TV / Google TV','App de MazTV — Recomendada','Usa la app de MazTV en dispositivos compatibles con Android TV y Google TV.','1. Conecta el dispositivo a internet.<br>2. Abre Google Play Store e instala Downloader si está disponible.<br>3. Abre Downloader e ingresa el código <strong>5130929</strong>.<br>4. Sigue las instrucciones para descargar e instalar MazTV.<br>5. Inicia sesión con los datos de tu mensaje de bienvenida.','Google TV y Android TV son plataformas compatibles; los menús pueden variar.'],
+          apple:['Apple TV','Smarters Player Lite','Instala Smarters Player Lite desde App Store y agrega tu lista M3U de MazTV.','1. Abre App Store.<br>2. Busca Smarters Player Lite e instálalo.<br>3. Agrega una lista usando la opción de URL M3U.<br>4. Pega el enlace M3U completo de tu mensaje de bienvenida.<br>5. Guarda la lista.','Smarters Player Lite es un reproductor de terceros, no MazTV.'],
+          ios:['iPhone / iPad','Smarters Player Lite','Instala Smarters Player Lite y agrega tu lista M3U.','1. Abre App Store y busca Smarters Player Lite.<br>2. Instala la app.<br>3. Agrega una lista mediante URL M3U.<br>4. Pega el enlace completo de tu mensaje de bienvenida.<br>5. Guarda la lista.','Mantén privado tu enlace M3U.'],
+          roku:['Roku / Roku TV','MazTV no es compatible directamente con Roku','Roku utiliza otro sistema operativo y no puede instalar la app Android de MazTV.','1. No ingreses el código de instalación Android en Roku.<br>2. Usa un dispositivo Android/Google TV o Fire TV por HDMI si deseas ver MazTV en ese televisor.','Roku y Android/Fire TV son plataformas diferentes.'],
+          samsung:['Samsung Smart TV','IBO Player (app de terceros)','En Samsung compatibles, busca IBO Player en la tienda de apps y agrega tu lista M3U.','1. Abre Apps en tu Samsung.<br>2. Busca IBO Player e instálalo si está disponible.<br>3. Abre IBO Player y sigue sus instrucciones de activación.<br>4. Agrega tu URL M3U.<br>5. Guarda y recarga la lista.','IBO Player es independiente de MazTV y puede tener un costo de activación separado.'],
+          lg:['LG Smart TV','IBO Player (app de terceros)','En LG compatibles, busca IBO Player en la tienda de apps y agrega tu lista M3U.','1. Abre Apps o LG Content Store.<br>2. Busca IBO Player e instálalo si está disponible.<br>3. Abre IBO Player y sigue sus instrucciones de activación.<br>4. Agrega tu URL M3U.<br>5. Guarda y recarga la lista.','IBO Player es independiente de MazTV y puede tener un costo de activación separado.'],
+          hisense:['Hisense Smart TV','Elige según el sistema operativo','Los modelos Hisense usan distintos sistemas. Android TV / Google TV puede usar la app de MazTV; VIDAA necesita un reproductor compatible o un dispositivo externo.','1. Revisa el sistema en Configuración → Acerca de.<br>2. Si usa Google TV o Android TV, sigue esas instrucciones y usa <strong>5130929</strong>.<br>3. Si usa VIDAA, busca un reproductor M3U compatible en su tienda.<br>4. Si es necesario, conecta Fire TV Stick o Google TV por HDMI.','No instales directamente la app Android en un TV VIDAA.'],
+          sony:['Sony Smart TV','App de MazTV — Recomendada','Usa la app de MazTV en modelos Sony compatibles con Android TV o Google TV.','1. Confirma que tu Sony use Android TV o Google TV.<br>2. Abre Google Play Store e instala Downloader si está disponible.<br>3. Abre Downloader e ingresa <strong>5130929</strong>.<br>4. Sigue las instrucciones para instalar MazTV.<br>5. Inicia sesión con tus datos de bienvenida.','Estas instrucciones son para modelos Sony Android TV y Google TV compatibles.']
+        }
+      }
+    };
+
+    function renderInstallGuide() {
+      const g = installGuides[language];
+      const key = document.getElementById('device-select')?.value || 'fire';
+      const item = g.guides[key] || g.guides.fire;
+      document.getElementById('install-badge').textContent = g.badge;
+      document.getElementById('install-title').textContent = g.title;
+      document.getElementById('install-copy').textContent = g.copy;
+      document.getElementById('install-help-copy').textContent = g.helpCopy;
+      const hidden = document.getElementById('device-guide');
+      if (hidden) hidden.innerHTML = '<div><h3>'+item[1]+'</h3><p>'+item[2]+'</p><ol>'+item[3].split(/<br>/).map(x=>'<li>'+x+'</li>').join('')+'</ol><p>'+item[4]+'</p></div>';
+    }
 
     function t(key) { return text[language][key]; }
     function money(value) { return prices[language].symbol + Number(value).toFixed(2); }
@@ -28,6 +343,13 @@
     function renderLanguage() {
       const x = text[language];
       document.getElementById('page-title').textContent = x.pageTitle;
+      document.getElementById('promo-kicker').textContent = x.promoKicker;
+      document.getElementById('promo-title').textContent = x.promoTitle;
+      document.getElementById('promo-subtitle').textContent = x.promoSubtitle;
+      document.getElementById('promo-copy').textContent = x.promoCopy;
+      document.getElementById('promo-dates').textContent = x.promoDates;
+      document.getElementById('promo-button').textContent = x.promoButton;
+      document.getElementById('promo-urgency').textContent = x.promoUrgency;
       document.getElementById('flag-current').textContent = language === 'en' ? '🇺🇸' : '🇲🇽';
       document.getElementById('language-label').textContent = language === 'en' ? 'EN / USD' : 'ES / MXN';
       document.getElementById('whatsapp-label').textContent = x.whatsapp;
