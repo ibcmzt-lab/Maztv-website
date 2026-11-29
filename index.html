@@ -14,9 +14,6 @@
     .install-card summary { list-style: none; cursor: pointer; }
     .install-card summary::-webkit-details-marker { display: none; }
     .install-card[open] .install-chevron { transform: rotate(180deg); }
-    .black-friday { background: #050505; border-color: #ef4444; box-shadow: 0 0 55px rgba(239,68,68,.18); }
-    .bf-stripe { background: repeating-linear-gradient(-45deg,#facc15 0,#facc15 12px,#111 12px,#111 24px); }
-    .bf-red { background: linear-gradient(135deg,#7f1d1d,#dc2626 50%,#991b1b); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyan-500 selection:text-black">
@@ -38,31 +35,6 @@
   </header>
 
   <main class="max-w-6xl mx-auto px-4 py-8 sm:py-12 flex-grow w-full">
-
-    <section class="black-friday relative overflow-hidden rounded-3xl border-2 p-5 sm:p-8 mb-10">
-      <div class="bf-stripe absolute top-0 left-0 right-0 h-3"></div>
-      <div class="absolute -top-24 -right-24 w-72 h-72 bg-red-600/20 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-yellow-400/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="relative text-center">
-        <div class="inline-flex items-center gap-3 rounded-lg bg-red-600 text-white px-5 py-2 mb-4 text-base sm:text-lg font-black uppercase tracking-[0.16em] shadow-lg transform -rotate-1">
-          <span>★</span><span id="promo-kicker">BLACK FRIDAY</span><span>★</span>
-        </div>
-        <div class="text-yellow-400 font-black text-5xl sm:text-7xl md:text-8xl leading-none tracking-tighter uppercase drop-shadow-lg" id="promo-title">DOUBLE DOUBLE</div>
-        <div class="text-white font-black text-xl sm:text-3xl md:text-4xl uppercase mt-3 leading-tight" id="promo-subtitle">BUY ANY PLAN — GET THE SAME PLAN FREE</div>
-        <p class="text-gray-200 text-sm sm:text-lg max-w-2xl mx-auto mt-4 mb-6 font-semibold" id="promo-copy">Whatever plan you buy, you get that exact same plan FREE. Buy 1 month → get 2. Buy 6 months → get 12. Buy 12 months → get 24.</p>
-
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto mb-6">
-          <div class="bf-red rounded-xl p-3 sm:p-4 border border-red-400/40 shadow-lg"><div class="text-white text-2xl sm:text-3xl font-black">1 → 2</div><div class="text-yellow-300 text-[11px] sm:text-xs font-black uppercase">MONTHS</div></div>
-          <div class="bf-red rounded-xl p-3 sm:p-4 border border-red-400/40 shadow-lg"><div class="text-white text-2xl sm:text-3xl font-black">3 → 6</div><div class="text-yellow-300 text-[11px] sm:text-xs font-black uppercase">MONTHS</div></div>
-          <div class="bf-red rounded-xl p-3 sm:p-4 border border-red-400/40 shadow-lg"><div class="text-white text-2xl sm:text-3xl font-black">6 → 12</div><div class="text-yellow-300 text-[11px] sm:text-xs font-black uppercase">MONTHS</div></div>
-          <div class="bf-red rounded-xl p-3 sm:p-4 border border-red-400/40 shadow-lg"><div class="text-white text-2xl sm:text-3xl font-black">12 → 24</div><div class="text-yellow-300 text-[11px] sm:text-xs font-black uppercase">MONTHS</div></div>
-        </div>
-
-        <div class="inline-flex items-center justify-center rounded-xl bg-yellow-400 text-black px-6 py-3 font-black text-sm sm:text-base shadow-lg mb-4" id="promo-dates">BLACK FRIDAY SPECIAL • NOV 27–30</div>
-        <div><button onclick="requestTrial()" class="inline-flex items-center justify-center rounded-xl bg-white hover:bg-gray-100 text-black px-8 py-4 font-black text-base sm:text-lg transition transform hover:-translate-y-0.5 shadow-xl" id="promo-button">CLAIM MY DOUBLE DEAL →</button></div>
-        <div class="mt-4 text-xs sm:text-sm text-gray-400 font-bold uppercase tracking-widest" id="promo-urgency">THE MORE YOU BUY, THE MORE YOU GET FREE.</div>
-      </div>
-    </section>
 
     <section class="relative w-full overflow-hidden rounded-3xl border border-gray-800 mb-10 sm:mb-14 bg-gray-900">
       <img src="maztvhero2.webp" alt="MazTV home entertainment hero" class="block w-full h-56 sm:h-80 md:h-[26rem] object-cover object-center" fetchpriority="high" />
@@ -143,7 +115,7 @@
         </div>
         <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
           <div class="text-right"><span class="block text-xs text-gray-500 font-bold uppercase" id="total-order-label">Total Order</span><span id="summary-total-price" class="text-3xl font-black text-white">$22.00</span><span class="text-[10px] text-gray-400 block" id="currency-label">USD</span></div>
-          <button onclick="requestTrial()" class="w-full sm:w-auto bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 text-center text-sm" id="trial-button">CLAIM MY DOUBLE DEAL →</button>
+          <button onclick="requestTrial()" class="w-full sm:w-auto bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 text-center text-sm" id="trial-button">START MY 3-DAY FREE TRIAL →</button>
         </div>
       </div>
     </section>
@@ -205,13 +177,6 @@
     const text = {
       en: {
         pageTitle: 'MazTV — Entertainment Your Way',
-        promoKicker: 'BLACK FRIDAY',
-        promoTitle: 'DOUBLE DOUBLE',
-        promoSubtitle: 'BUY ANY PLAN — GET THE SAME PLAN FREE',
-        promoCopy: 'Whatever plan you buy, you get that exact same plan FREE. Buy 1 month → get 2. Buy 6 months → get 12. Buy 12 months → get 24.',
-        promoDates: 'BLACK FRIDAY SPECIAL • NOV 27–30',
-        promoButton: 'CLAIM MY DOUBLE DEAL →',
-        promoUrgency: 'THE MORE YOU BUY, THE MORE YOU GET FREE.',
         whatsapp: 'WhatsApp Direct',
         serverBadge: '⚡ UPGRADED HIGH-SPEED SERVERS',
         globalBadge: 'Works Globally Anywhere',
@@ -235,7 +200,7 @@
         silverNote: 'Best for living rooms & sports priority.',
         goldFeature1: '<strong>VIP Direct Route Servers</strong>', goldFeature2: 'Complete Worldwide Vault', goldFeature3: 'All Movies & Catch-Up TV',
         goldNote: 'Best for multi-room & global power users.',
-        summary: 'Configured Summary', total: 'Total Order', trial: 'CLAIM MY DOUBLE DEAL →',
+        summary: 'Configured Summary', total: 'Total Order', trial: 'START MY 3-DAY FREE TRIAL →',
         screen: 'Screen', screens: 'Screens', screenIncluded: 'Included', month: 'Month', months: 'Months', monthly: 'month equivalent',
         save3: 'SAVE WITH 3 MONTHS', save6: 'SAVE WITH 6 MONTHS', save12: 'BEST VALUE WITH 12 MONTHS',
         featureTitle1: 'No Hardware Required', featureCopy1: 'Runs natively on Smart TVs (Samsung, LG, Android TV), Fire Sticks, tablets, and phones.',
@@ -244,13 +209,6 @@
       },
       es: {
         pageTitle: 'MazTV — Entretenimiento A Tu Manera',
-        promoKicker: 'BLACK FRIDAY',
-        promoTitle: '¡DOBLE, DOBLE!',
-        promoSubtitle: 'COMPRA CUALQUIER PLAN — RECIBE EL MISMO PLAN GRATIS',
-        promoCopy: 'El plan que compres te lo damos igual GRATIS. Compra 1 mes → recibe 2. Compra 6 meses → recibe 12. Compra 12 meses → recibe 24.',
-        promoDates: 'OFERTA BLACK FRIDAY • 27–30 DE NOVIEMBRE',
-        promoButton: 'APROVECHAR MI OFERTA DOBLE →',
-        promoUrgency: 'ENTRE MÁS COMPRAS, MÁS RECIBES GRATIS.',
         whatsapp: 'WhatsApp Directo',
         serverBadge: '⚡ SERVIDORES DE ALTA VELOCIDAD MEJORADOS',
         globalBadge: 'Funciona En Todo El Mundo',
@@ -274,7 +232,7 @@
         silverNote: 'Ideal para sala y prioridad en deportes.',
         goldFeature1: '<strong>Servidores VIP de Ruta Directa</strong>', goldFeature2: 'Catálogo Mundial Completo', goldFeature3: 'Todas Las Películas y TV de Catch-Up',
         goldNote: 'Ideal para varias habitaciones y usuarios intensivos.',
-        summary: 'Resumen Configurado', total: 'Total del Pedido', trial: 'APROVECHAR MI OFERTA DOBLE →',
+        summary: 'Resumen Configurado', total: 'Total del Pedido', trial: 'INICIAR MI PRUEBA GRATIS DE 3 DÍAS →',
         screen: 'Pantalla', screens: 'Pantallas', screenIncluded: 'Incluida', month: 'Mes', months: 'Meses', monthly: 'equivalente mensual',
         save3: 'AHORRA CON 3 MESES', save6: 'AHORRA CON 6 MESES', save12: 'MEJOR VALOR CON 12 MESES',
         featureTitle1: 'Sin Hardware Necesario', featureCopy1: 'Funciona directamente en Smart TVs, Fire Sticks, tablets y teléfonos.',
@@ -343,13 +301,6 @@
     function renderLanguage() {
       const x = text[language];
       document.getElementById('page-title').textContent = x.pageTitle;
-      document.getElementById('promo-kicker').textContent = x.promoKicker;
-      document.getElementById('promo-title').textContent = x.promoTitle;
-      document.getElementById('promo-subtitle').textContent = x.promoSubtitle;
-      document.getElementById('promo-copy').textContent = x.promoCopy;
-      document.getElementById('promo-dates').textContent = x.promoDates;
-      document.getElementById('promo-button').textContent = x.promoButton;
-      document.getElementById('promo-urgency').textContent = x.promoUrgency;
       document.getElementById('flag-current').textContent = language === 'en' ? '🇺🇸' : '🇲🇽';
       document.getElementById('language-label').textContent = language === 'en' ? 'EN / USD' : 'ES / MXN';
       document.getElementById('whatsapp-label').textContent = x.whatsapp;
@@ -459,8 +410,8 @@
       const p=prices[language];
       const price=document.getElementById('summary-total-price').textContent+' '+p.currency;
       const message=language==='en'
-        ? 'Hi MazTV! I want to claim the BLACK FRIDAY DOUBLE DOUBLE deal.\n\n• Tier: '+currentTier.toUpperCase()+'\n• Screens: '+currentScreens+'\n• I pay for: '+currentTerm+' month(s)\n• I receive FREE: another '+currentTerm+' month(s)\n• Total paid: '+price+'\n\nPlease send me the details to complete my Double Double Black Friday deal!'
-        : 'Hola MazTV! Quiero aprovechar la oferta BLACK FRIDAY DOBLE, DOBLE.\n\n• Nivel: '+currentTier.toUpperCase()+'\n• Pantallas: '+currentScreens+'\n• Pago por: '+currentTerm+' mes(es)\n• RECIBO GRATIS: otros '+currentTerm+' mes(es)\n• Total a pagar: '+price+'\n\n¡Por favor envíenme los detalles para completar mi oferta Black Friday!';
+        ? 'Hi MazTV! I’m interested in getting started with the 3-day free trial.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Screens: '+currentScreens+'\n• Selected term: '+currentTerm+' month(s)\n• Plan price: '+price+'\n\nPlease send me the details to activate my trial.'
+        : 'Hola MazTV! Me interesa comenzar con la prueba gratis de 3 días.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Pantallas: '+currentScreens+'\n• Duración seleccionada: '+currentTerm+' mes(es)\n• Precio del plan: '+price+'\n\nPor favor envíenme los detalles para activar mi prueba.';
       window.open('https://wa.me/526692448788?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
     }
 
