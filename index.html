@@ -404,14 +404,19 @@
       document.getElementById('summary-monthly-rate').textContent=money(monthlyRate)+' / '+t('monthly');
       document.getElementById('summary-total-price').textContent=money(totalPrice);
       document.getElementById('currency-label').textContent=p.currency;
+      const trialHours = currentTier === 'gold' ? 48 : 24;
+      document.getElementById('trial-button').textContent = language === 'en'
+        ? 'START MY '+trialHours+'-HOUR FREE TRIAL →'
+        : 'INICIAR MI PRUEBA GRATIS DE '+trialHours+' HORAS →';
     }
 
     function requestTrial() {
       const p=prices[language];
       const price=document.getElementById('summary-total-price').textContent+' '+p.currency;
+      const trialHours = currentTier === 'gold' ? 48 : 24;
       const message=language==='en'
-        ? 'Hi MazTV! I’m interested in getting started with the 24-hour free trial.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Screens: '+currentScreens+'\n• Selected term: '+currentTerm+' month(s)\n• Plan price: '+price+'\n\nPlease send me the details to activate my trial.'
-        : 'Hola MazTV! Me interesa comenzar con la prueba gratis de 24 horas.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Pantallas: '+currentScreens+'\n• Duración seleccionada: '+currentTerm+' mes(es)\n• Precio del plan: '+price+'\n\nPor favor envíenme los detalles para activar mi prueba.';
+        ? 'Hi MazTV! I’m interested in getting started with the '+trialHours+'-hour free trial.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Screens: '+currentScreens+'\n• Selected term: '+currentTerm+' month(s)\n• Plan price: '+price+'\n\nPlease send me the details to activate my trial.'
+        : 'Hola MazTV! Me interesa comenzar con la prueba gratis de '+trialHours+' horas.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Pantallas: '+currentScreens+'\n• Duración seleccionada: '+currentTerm+' mes(es)\n• Precio del plan: '+price+'\n\nPor favor envíenme los detalles para activar mi prueba.';
       window.open('https://wa.me/526692448788?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
     }
 
