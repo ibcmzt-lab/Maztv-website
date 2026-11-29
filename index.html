@@ -89,11 +89,18 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
         <div>
           <label for="screens-select" class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2" id="step2-label">Step 2: Simultaneous Viewing Screens</label>
           <select id="screens-select" onchange="updateCalculator()" class="w-full bg-gray-800 border border-gray-700 text-white rounded-xl px-4 py-3.5 focus:outline-none focus:border-cyan-500 text-sm font-semibold transition"></select>
           <p class="text-[11px] text-gray-500 mt-2" id="screens-help">*Install app on unlimited devices. This controls how many screens watch at the exact same time.</p>
+        </div>
+        <div>
+          <label for="adult-select" class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2" id="adult-label">Adult Content</label>
+          <select id="adult-select" class="w-full bg-gray-800 border border-gray-700 text-white rounded-xl px-4 py-3.5 focus:outline-none focus:border-cyan-500 text-sm font-semibold transition">
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+          </select>
         </div>
         <div>
           <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2" id="step3-label">Step 3: Select Plan Duration</label>
@@ -190,7 +197,7 @@
         builderCopy: 'Select your server performance tier, simultaneous screens, and term length.',
         step1: 'Step 1: Choose Your Server Tier',
         step2: 'Step 2: Simultaneous Viewing Screens',
-        step3: 'Step 3: Select Plan Duration',
+        step3: 'Step 3: Select Plan Duration', adultLabel: 'Adult Content', adultNo: 'No', adultYes: 'Yes',
         screensHelp: '*Install app on unlimited devices. This controls how many screens watch at the exact same time.',
         bronzeName: 'Bronze', silverName: 'Silver', goldName: 'Gold',
         bronzeLevel: 'Good', silverLevel: 'Better', goldLevel: 'Best', popular: 'Most Popular',
@@ -222,7 +229,7 @@
         builderCopy: 'Selecciona tu nivel de servidor, pantallas simultáneas y duración.',
         step1: 'Paso 1: Elige Tu Nivel de Servidor',
         step2: 'Paso 2: Pantallas Simultáneas',
-        step3: 'Paso 3: Elige La Duración',
+        step3: 'Paso 3: Elige La Duración', adultLabel: 'Contenido para adultos', adultNo: 'No', adultYes: 'Sí',
         screensHelp: '*Instala la app en dispositivos ilimitados. Esto controla cuántas pantallas pueden ver al mismo tiempo.',
         bronzeName: 'Bronce', silverName: 'Plata', goldName: 'Oro',
         bronzeLevel: 'Bueno', silverLevel: 'Mejor', goldLevel: 'Máximo', popular: 'Más Popular',
@@ -317,6 +324,9 @@
       document.getElementById('step1-label').textContent = x.step1;
       document.getElementById('step2-label').textContent = x.step2;
       document.getElementById('step3-label').textContent = x.step3;
+      document.getElementById('adult-label').textContent = x.adultLabel;
+      document.querySelector('#adult-select option[value="no"]').textContent = x.adultNo;
+      document.querySelector('#adult-select option[value="yes"]').textContent = x.adultYes;
       document.getElementById('screens-help').textContent = x.screensHelp;
       document.getElementById('bronze-name').textContent = x.bronzeName;
       document.getElementById('silver-name').textContent = x.silverName;
@@ -414,9 +424,11 @@
       const p=prices[language];
       const price=document.getElementById('summary-total-price').textContent+' '+p.currency;
       const trialHours = currentTier === 'gold' ? 48 : 24;
+      const adultContent = document.getElementById('adult-select').value === 'yes';
+      const adultText = language === 'en' ? (adultContent ? 'Yes' : 'No') : (adultContent ? 'Sí' : 'No');
       const message=language==='en'
-        ? 'Hi MazTV! I’m interested in getting started with the '+trialHours+'-hour free trial.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Screens: '+currentScreens+'\n• Selected term: '+currentTerm+' month(s)\n• Plan price: '+price+'\n\nPlease send me the details to activate my trial.'
-        : 'Hola MazTV! Me interesa comenzar con la prueba gratis de '+trialHours+' horas.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Pantallas: '+currentScreens+'\n• Duración seleccionada: '+currentTerm+' mes(es)\n• Precio del plan: '+price+'\n\nPor favor envíenme los detalles para activar mi prueba.';
+        ? 'Hi MazTV! I’m interested in getting started with the '+trialHours+'-hour free trial.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Adult content: '+adultText+'\n• Screens: '+currentScreens+'\n• Selected term: '+currentTerm+' month(s)\n• Plan price: '+price+'\n\nPlease send me the details to activate my trial.'
+        : 'Hola MazTV! Me interesa comenzar con la prueba gratis de '+trialHours+' horas.\n\n• Plan: '+currentTier.toUpperCase()+'\n• Contenido para adultos: '+adultText+'\n• Pantallas: '+currentScreens+'\n• Duración seleccionada: '+currentTerm+' mes(es)\n• Precio del plan: '+price+'\n\nPor favor envíenme los detalles para activar mi prueba.';
       window.open('https://wa.me/526692448788?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
     }
 
