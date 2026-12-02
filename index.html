@@ -45,11 +45,15 @@
       <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 border border-cyan-500/20 rounded-full px-4 py-1.5 mb-6 text-xs sm:text-sm font-medium text-cyan-300">
         <span id="server-badge">⚡ UPGRADED HIGH-SPEED SERVERS</span><span class="text-gray-600">•</span><span id="global-badge">Works Globally Anywhere</span>
       </div>
-      <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white mb-4 leading-none" id="hero-title">Entertainment <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Your Way</span></h1>
-      <p class="text-gray-300 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto" id="hero-copy">Live sports, movies, series, and entertainment on all your existing Smart TVs and mobile devices.</p>
+      <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white mb-4 leading-none" id="hero-title">Live TV, Movies &amp; Shows <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Your Way</span></h1>
+      <p class="text-gray-300 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto" id="hero-copy">Thousands of live TV channels, movies, and shows on the devices you already own.</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-7">
+        <a href="#plans" class="w-full sm:w-auto inline-flex items-center justify-center bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 text-sm" id="hero-trial-button">START YOUR 48-HOUR FREE TRIAL →</a>
+        <a href="#plans" class="w-full sm:w-auto inline-flex items-center justify-center border border-gray-700 hover:border-cyan-500/60 text-white font-bold px-7 py-4 rounded-xl transition text-sm" id="hero-plans-button">VIEW PLANS &amp; PRICES</a>
+      </div>
     </div>
 
-    <section class="bg-gray-900/80 border border-gray-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden backdrop-blur-xl mb-16">
+    <section id="plans" class="bg-gray-900/80 border border-gray-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden backdrop-blur-xl mb-16">
       <div class="absolute -top-24 -right-24 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
       <div class="text-center mb-10">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2" id="builder-title">Design Your Own Plan</h2>
@@ -71,6 +75,10 @@
           <div id="tier-bronze" onclick="selectTier('bronze')" class="cursor-pointer bg-gray-800/40 border-2 border-gray-700/60 hover:border-amber-600/50 rounded-2xl p-6 transition-all duration-200 relative group">
             <div class="flex justify-between items-start mb-4"><div><span class="text-xs font-bold text-amber-500 uppercase tracking-widest" id="bronze-level">Good</span><h3 id="bronze-name" class="text-xl font-bold text-white">Bronze</h3></div><span id="bronze-screen-label" class="text-xs bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2.5 py-1 rounded-md font-semibold">1 Screen</span></div>
             <ul class="text-sm text-gray-300 space-y-2 mb-4"><li class="flex items-center"><span class="text-emerald-400 mr-2">✓</span><span id="bronze-feature1">Standard HD Streams</span></li><li class="flex items-center"><span class="text-emerald-400 mr-2">✓</span><span id="bronze-feature2">Core US &amp; Canadian Channels</span></li><li class="flex items-center"><span class="text-emerald-400 mr-2">✓</span><span id="bronze-feature3">All Movies &amp; Series</span></li></ul>
+            <div class="mt-5 pt-4 border-t border-gray-700/70">
+              <div class="text-3xl font-black text-white" id="bronze-card-price">$15.00<span class="text-sm font-semibold text-gray-400">/mo</span></div>
+              <div class="mt-2 inline-flex items-center rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300" id="bronze-trial-badge">48-Hour Free Trial</div>
+            </div>
             <p class="text-[11px] text-gray-500 italic" id="bronze-note">Best for solo viewers &amp; mobile access.</p>
           </div>
 
@@ -78,12 +86,20 @@
             <div class="absolute -top-3 right-4 bg-cyan-500 text-black font-extrabold text-[10px] uppercase px-3 py-0.5 rounded-full shadow-md" id="popular-badge">Most Popular</div>
             <div class="flex justify-between items-start mb-4"><div><span class="text-xs font-bold text-cyan-400 uppercase tracking-widest" id="silver-level">Better</span><h3 id="silver-name" class="text-xl font-bold text-white">Silver</h3></div><span id="silver-screen-label" class="text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 px-2.5 py-1 rounded-md font-semibold">1 Screen Included</span></div>
             <ul class="text-sm text-gray-300 space-y-2 mb-4"><li class="flex items-center"><span class="text-cyan-400 mr-2">✓</span><span id="silver-feature1"><strong>Upgraded High-Speed Servers</strong></span></li><li class="flex items-center"><span class="text-cyan-400 mr-2">✓</span><span id="silver-feature2">Expanded Global &amp; Sports Channels</span></li><li class="flex items-center"><span class="text-cyan-400 mr-2">✓</span><span id="silver-feature3">All Movies &amp; Series</span></li></ul>
+            <div class="mt-5 pt-4 border-t border-gray-700/70">
+              <div class="text-3xl font-black text-white" id="silver-card-price">$22.00<span class="text-sm font-semibold text-gray-400">/mo</span></div>
+              <div class="mt-2 inline-flex items-center rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300" id="silver-trial-badge">48-Hour Free Trial</div>
+            </div>
             <p class="text-[11px] text-gray-400 italic" id="silver-note">Best for living rooms &amp; sports priority.</p>
           </div>
 
           <div id="tier-gold" onclick="selectTier('gold')" class="cursor-pointer bg-gray-800/40 border-2 border-gray-700/60 hover:border-yellow-500/50 rounded-2xl p-6 transition-all duration-200 relative group">
             <div class="flex justify-between items-start mb-4"><div><span class="text-xs font-bold text-yellow-500 uppercase tracking-widest" id="gold-level">Best</span><h3 id="gold-name" class="text-xl font-bold text-white">Gold</h3></div><span id="gold-screen-label" class="text-xs bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 px-2.5 py-1 rounded-md font-semibold">1 Screen Included</span></div>
             <ul class="text-xs text-gray-400 space-y-2 mb-4"><li class="flex items-center"><span class="text-yellow-400 mr-2">✓</span><span id="gold-feature1"><strong>VIP Direct Route Servers</strong></span></li><li class="flex items-center"><span class="text-yellow-400 mr-2">✓</span><span id="gold-feature2">Complete Worldwide Vault</span></li><li class="flex items-center"><span class="text-yellow-400 mr-2">✓</span><span id="gold-feature3">All Movies &amp; Catch-Up TV</span></li></ul>
+            <div class="mt-5 pt-4 border-t border-gray-700/70">
+              <div class="text-3xl font-black text-white" id="gold-card-price">$28.00<span class="text-sm font-semibold text-gray-400">/mo</span></div>
+              <div class="mt-2 inline-flex items-center rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300" id="gold-trial-badge">48-Hour Free Trial</div>
+            </div>
             <p class="text-[11px] text-gray-500 italic" id="gold-note">Best for multi-room &amp; global power users.</p>
           </div>
         </div>
@@ -122,7 +138,7 @@
         </div>
         <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
           <div class="text-right"><span class="block text-xs text-gray-500 font-bold uppercase" id="total-order-label">Total Order</span><span id="summary-total-price" class="text-3xl font-black text-white">$22.00</span><span class="text-[10px] text-gray-400 block" id="currency-label">USD</span></div>
-          <button onclick="requestTrial()" class="w-full sm:w-auto bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 text-center text-sm" id="trial-button">START MY 24-HOUR FREE TRIAL →</button>
+          <button onclick="requestTrial()" class="w-full sm:w-auto bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 text-center text-sm" id="trial-button">START MY 48-HOUR FREE TRIAL →</button>
         </div>
       </div>
     </section>
@@ -188,7 +204,10 @@
         serverBadge: '⚡ UPGRADED HIGH-SPEED SERVERS',
         globalBadge: 'Works Globally Anywhere',
         heroTitle: 'Entertainment <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Your Way</span>',
-        heroCopy: 'Live sports, movies, series, and entertainment on all your existing Smart TVs and mobile devices.',
+        heroCopy: 'Thousands of live TV channels, movies, and shows on the devices you already own.',
+        heroTrial: 'START YOUR 48-HOUR FREE TRIAL →',
+        heroPlans: 'VIEW PLANS & PRICES',
+        trialBadge: '48-Hour Free Trial',
         allPlansLabel: 'ALL PLANS INCLUDE',
         allPlansSports: 'All sports',
         allPlansMovies: 'All movies, including movies still in theaters',
@@ -315,6 +334,14 @@
       document.getElementById('global-badge').textContent = x.globalBadge;
       document.getElementById('hero-title').innerHTML = x.heroTitle;
       document.getElementById('hero-copy').textContent = x.heroCopy;
+      document.getElementById('hero-trial-button').textContent = x.heroTrial;
+      document.getElementById('hero-plans-button').textContent = x.heroPlans;
+      ['bronze','silver','gold'].forEach(tier => {
+        document.getElementById(tier+'-trial-badge').textContent = x.trialBadge;
+      });
+      document.getElementById('bronze-card-price').innerHTML = money(prices[language].base.bronze[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
+      document.getElementById('silver-card-price').innerHTML = money(prices[language].base.silver[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
+      document.getElementById('gold-card-price').innerHTML = money(prices[language].base.gold[1])+'<span class="text-sm font-semibold text-gray-400">/mo</span>';
       document.getElementById('all-plans-label').textContent = x.allPlansLabel;
       document.getElementById('all-plans-sports').textContent = x.allPlansSports;
       document.getElementById('all-plans-movies').textContent = x.allPlansMovies;
@@ -414,7 +441,7 @@
       document.getElementById('summary-monthly-rate').textContent=money(monthlyRate)+' / '+t('monthly');
       document.getElementById('summary-total-price').textContent=money(totalPrice);
       document.getElementById('currency-label').textContent=p.currency;
-      const trialHours = currentTier === 'gold' ? 48 : 24;
+      const trialHours = 48;
       document.getElementById('trial-button').textContent = language === 'en'
         ? 'START MY '+trialHours+'-HOUR FREE TRIAL →'
         : 'INICIAR MI PRUEBA GRATIS DE '+trialHours+' HORAS →';
@@ -423,7 +450,7 @@
     function requestTrial() {
       const p=prices[language];
       const price=document.getElementById('summary-total-price').textContent+' '+p.currency;
-      const trialHours = currentTier === 'gold' ? 48 : 24;
+      const trialHours = 48;
       const adultContent = document.getElementById('adult-select').value === 'yes';
       const adultText = language === 'en' ? (adultContent ? 'Yes' : 'No') : (adultContent ? 'Sí' : 'No');
       const message=language==='en'
